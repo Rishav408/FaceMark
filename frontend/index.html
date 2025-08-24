@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceMark - Face Recognition Attendance System</title>
+    <link rel="stylesheet" href="/frontend/style.css">
+
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <span class="logo-icon">📸</span>
+                    FaceMark
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#" onclick="showAttendance()">Attendance</a></li>
+                    <li><a href="#" onclick="showReports()">Reports</a></li>
+                    <li><a href="#" onclick="showSettings()">Settings</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Smart Attendance with Face Recognition</h1>
+            <p>FaceMark automates attendance tracking using advanced facial recognition technology. No more manual check-ins or paperwork.</p>
+            <button class="btn" onclick="startRecognition()">Start Recognition</button>
+            <button class="btn btn-outline" onclick="showAddPersonModal()">Add New Person</button>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>How FaceMark Works</h2>
+                <p>Our system uses a three-step process to automate attendance tracking</p>
+            </div>
+            <div class="feature-cards">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="card-icon">①</div>
+                        <h3>1. Capture Dataset</h3>
+                        <p>Register faces by capturing multiple images for each person. Our system uses Haar Cascade for precise face detection.</p>
+                        <button class="btn" onclick="showAddPersonModal()">Add Person</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <div class="card-icon">②</div>
+                        <h3>2. Train Model</h3>
+                        <p>The LBPH algorithm processes all facial data to create a recognition model that works in various conditions.</p>
+                        <button class="btn" onclick="trainModel()">Train Model</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <div class="card-icon">③</div>
+                        <h3>3. Recognize & Track</h3>
+                        <p>Real-time face recognition marks attendance automatically with timestamps and generates detailed reports.</p>
+                        <button class="btn" onclick="startRecognition()">Start Recognition</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quick-actions">
+        <div class="container">
+            <div class="section-title">
+                <h2>Quick Actions</h2>
+                <p>Manage your face recognition system with these quick actions</p>
+            </div>
+            <div class="action-buttons">
+                <div class="action-btn" onclick="showAddPersonModal()">
+                    <div class="action-icon">➕</div>
+                    <h3>Add New Person</h3>
+                    <p>Register a new face</p>
+                </div>
+                <div class="action-btn" onclick="startRecognition()">
+                    <div class="action-icon">🔍</div>
+                    <h3>Start Recognition</h3>
+                    <p>Begin attendance tracking</p>
+                </div>
+                <div class="action-btn" onclick="showAttendance()">
+                    <div class="action-icon">📊</div>
+                    <h3>View Reports</h3>
+                    <p>Check attendance data</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="status-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>System Status</h2>
+                <p>Current statistics of your FaceMark system</p>
+            </div>
+            <div class="status-cards">
+                <div class="status-card">
+                    <h3>Registered Persons</h3>
+                    <div id="person-count" class="status-number">0</div>
+                    <p>Total faces in database</p>
+                </div>
+                <div class="status-card">
+                    <h3>Today's Attendance</h3>
+                    <div id="attendance-count" class="status-number">0</div>
+                    <p>Checked in so far</p>
+                </div>
+                <div class="status-card">
+                    <h3>System Status</h3>
+                    <div id="system-status">
+                        <span class="status-indicator status-inactive"></span> Inactive
+                    </div>
+                    <p>Recognition status</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals -->
+    <div id="addPersonModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Person</h2>
+                <span class="close-modal" onclick="closeModal('addPersonModal')">&times;</span>
+            </div>
+            <div class="form-group">
+                <label for="personName">Full Name</label>
+                <input type="text" id="personName" placeholder="Enter person's name">
+            </div>
+            <button class="btn" onclick="addPerson()">Add Person</button>
+        </div>
+    </div>
+
+    <div id="attendanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Attendance Records</h2>
+                <span class="close-modal" onclick="closeModal('attendanceModal')">&times;</span>
+            </div>
+            <div id="attendance-data">
+                <p>Loading attendance data...</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">FaceMark</div>
+                <p>Automated attendance system using facial recognition technology</p>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+                <div class="copyright">
+                    &copy; 2023 FaceMark. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/frontend/app.js"></script>
+
+</body>
+</html>
